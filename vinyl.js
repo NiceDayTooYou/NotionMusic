@@ -54,3 +54,16 @@ var cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d'),bars=new Array(56).f
 function draw(){requestAnimationFrame(draw);if(document.hidden)return;var a=audio(),playing=a&&!a.paused;t0+=0.045;ctx.clearRect(0,0,760,128);for(var i=0;i<56;i++){var target=playing?(Math.abs(Math.sin(t0*1.7+i*.55))*.55+Math.abs(Math.sin(t0*3.1+i*1.3))*.3+Math.random()*.18):0.04;bars[i]+=(target-bars[i])*.22;var h=Math.max(4,bars[i]*104),x=14+i*13.1,y=116-h;var g=ctx.createLinearGradient(0,y,0,116);g.addColorStop(0,'#7dd3fc');g.addColorStop(.55,'#a78bfa');g.addColorStop(1,'#fb7185');ctx.fillStyle=g;ctx.shadowColor='rgba(167,139,250,.8)';ctx.shadowBlur=playing?12:0;ctx.beginPath();if(ctx.roundRect){ctx.roundRect(x,y,7,h,4)}else{ctx.rect(x,y,7,h)}ctx.fill()}}
 requestAnimationFrame(draw);
 })();
+
+/* sync patch: APlayer playing class + spectrum overlay */
+(function(){
+var wrap=document.querySelector('.vt-wrap');if(!wrap)return;
+var brand=wrap.querySelector('.vt-brand');if(brand)brand.textContent='APPLE GLASS';
+var spec=wrap.querySelector('.vt-spec');spec.style.position='relative';
+var cv=document.createElement('canvas');cv.width=760;cv.height=128;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';spec.appendChild(cv);
+var ctx=cv.getContext('2d'),bars=new Array(56).fill(0),t=0;
+function isPlaying(){if(document.querySelector('.aplayer-playing'))return true;var as=document.querySelectorAll('audio');for(var i=0;i<as.length;i++){if(!as[i].paused&&!as[i].ended)return true}return false}
+setInterval(function(){var p=isPlaying();wrap.classList.toggle('vt-playing',p);var tg=wrap.querySelector('.vt-toggle');if(tg){tg.textContent=p?'STOP':'START';tg.classList.toggle('on',p)}},400);
+function draw(){requestAnimationFrame(draw);if(document.hidden)return;var p=isPlaying();t+=0.05;ctx.clearRect(0,0,760,128);for(var i=0;i<56;i++){var target=p?(Math.abs(Math.sin(t*1.8+i*.55))*.55+Math.abs(Math.sin(t*3.2+i*1.25))*.3+Math.random()*.18):0.03;bars[i]+=(target-bars[i])*.24;var h=Math.max(4,bars[i]*104),x=14+i*13.1,y=116-h;var g=ctx.createLinearGradient(0,y,0,116);g.addColorStop(0,'#7dd3fc');g.addColorStop(.55,'#a78bfa');g.addColorStop(1,'#fb7185');ctx.fillStyle=g;ctx.shadowColor='rgba(167,139,250,.85)';ctx.shadowBlur=p?13:0;ctx.beginPath();if(ctx.roundRect){ctx.roundRect(x,y,7,h,4)}else{ctx.rect(x,y,7,h)}ctx.fill()}}
+requestAnimationFrame(draw);
+})();
