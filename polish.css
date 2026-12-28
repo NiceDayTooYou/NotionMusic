@@ -1,0 +1,30 @@
+/* detail polish v10: buttons and lyrics untouched (original style) */
+body{background-image:radial-gradient(60% 50% at 18% 8%,rgba(96,165,250,.16),transparent 60%),radial-gradient(55% 45% at 85% 15%,rgba(167,139,250,.14),transparent 60%),radial-gradient(70% 55% at 50% 110%,rgba(251,113,133,.10),transparent 62%)!important}
+.aplayer{border-radius:20px!important;box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28)!important}
+.aplayer-pic{border-radius:16px!important;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)!important;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.4,.4,1)}
+.aplayer-pic:hover{transform:scale(1.03) rotate(-1deg)}
+.aplayer-bar{border-radius:99px!important}
+.aplayer-played{background:linear-gradient(90deg,#16a34a,#22c55e 35%,#a3e635 50%,#4ade80 65%,#22c55e)!important;background-size:220% 100%!important;animation:chargeflow 1.6s linear infinite,chargeblink 1.8s ease-in-out infinite!important;border-radius:99px!important;box-shadow:0 0 16px rgba(74,222,128,.9),0 0 34px rgba(34,197,94,.55)!important}
+@keyframes chargeflow{to{background-position:220% 0}}
+@keyframes chargeblink{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.35)}}
+.aplayer-thumb{background:#4ade80!important;box-shadow:0 0 0 5px rgba(74,222,128,.35),0 0 20px rgba(74,222,128,.95),0 4px 14px rgba(0,0,0,.5)!important;animation:chargeblink 1.8s ease-in-out infinite}
+.aplayer-list li{border-radius:14px!important;margin:3px 8px!important;transition:background .2s,transform .2s,box-shadow .2s!important}
+.aplayer-list li:hover{background:rgba(255,255,255,.12)!important;transform:translateX(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.25)}
+.aplayer-list-light{background:linear-gradient(90deg,rgba(56,189,248,.30),rgba(167,139,250,.28),rgba(251,113,133,.22))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.3)!important}
+.aplayer-list-light .aplayer-list-title:before{content:'♪ ';display:inline-block;color:#7dd3fc;animation:bob .9s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(1px) scale(.95)}to{transform:translateY(-2px) scale(1.12)}}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(125,211,252,.75),rgba(167,139,250,.75),rgba(251,113,133,.75));border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+*{scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.7) transparent}
+@media(prefers-reduced-motion:reduce){.aplayer-played,.aplayer-thumb,.aplayer-list-light .aplayer-list-title:before{animation:none!important}}
+@media(max-width:768px){
+html,body{overflow-x:hidden}
+*{-webkit-tap-highlight-color:transparent}
+.aplayer-list li{min-height:44px}
+.aplayer-list li:hover{transform:none}
+.aplayer-bar-wrap{padding-top:12px;padding-bottom:12px;touch-action:none}
+.aplayer-list{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+}
+#heoMusic-page .aplayer-info .aplayer-lrc p.aplayer-lrc-current{color:#4ade80!important;text-shadow:0 0 18px rgba(74,222,128,.95),0 0 42px rgba(34,197,94,.65),0 2px 12px rgba(0,0,0,.55)!important}
+
