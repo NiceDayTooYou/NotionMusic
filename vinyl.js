@@ -193,3 +193,8 @@ var s=document.createElement('style');
 s.textContent='.vt-wrap{width:min(92vw,430px)!important}.vt-plinth{height:min(92vw,430px)!important}.vt-platter{width:76%!important;height:76%!important;left:6%!important;top:6%!important}.vt-spec{display:none!important}.fp-spec{margin-top:20px}.fp-song{font-size:26px}.vt-title{font-size:15px;margin-top:12px}@media(max-width:640px){.vt-arm{height:56%!important}}';
 document.head.appendChild(s);
 })();
+
+/* START/STOP real linkage via APlayer play button */
+(function(){
+document.addEventListener('click',function(e){if(e.target.closest('.vt-toggle')||e.target.closest('.vt-disc')){e.stopPropagation();e.preventDefault();var b=document.querySelector('.aplayer-play');if(b)b.click()}},true);
+})();
