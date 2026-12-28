@@ -180,3 +180,16 @@ requestAnimationFrame(draw);
 
 /* darken backdrop for readability */
 (function(){var s=document.createElement('style');s.textContent='.fp{background:linear-gradient(180deg,rgba(5,7,13,.42),rgba(5,7,13,.78) 82%),radial-gradient(120% 90% at 50% 0%,var(--c1,#334155),transparent 62%),linear-gradient(180deg,var(--c2,#111827),#05070d 80%)!important}.fp-bg{opacity:.22!important}';document.head.appendChild(s)})();
+
+/* centered Apple Glass turntable layout */
+(function(){
+var fp=document.querySelector('.fp'),wrap=document.querySelector('.vt-wrap');if(!fp||!wrap)return;
+['.fp-stage','.fp-ctrl'].forEach(function(s){var el=fp.querySelector(s);if(el)el.style.display='none'});
+var pitch=wrap.querySelector('.vt-pitch');if(pitch)pitch.style.display='none';
+wrap.style.display='block';wrap.style.position='relative';wrap.style.right='auto';wrap.style.top='auto';wrap.style.margin='6px auto 0';wrap.style.transform='none';
+var spec=fp.querySelector('.fp-spec');var inner=fp.querySelector('.fp-in');
+inner.insertBefore(wrap,spec);
+var s=document.createElement('style');
+s.textContent='.vt-wrap{width:min(92vw,430px)!important}.vt-plinth{height:min(92vw,430px)!important}.vt-platter{width:76%!important;height:76%!important;left:6%!important;top:6%!important}.vt-spec{display:none!important}.fp-spec{margin-top:20px}.fp-song{font-size:26px}.vt-title{font-size:15px;margin-top:12px}@media(max-width:640px){.vt-arm{height:56%!important}}';
+document.head.appendChild(s);
+})();
