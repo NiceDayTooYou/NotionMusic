@@ -26,3 +26,5 @@ html,body{overflow-x:hidden}
 .aplayer-bar-wrap{padding-top:12px;padding-bottom:12px;touch-action:none}
 .aplayer-list{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 }
+#heoMusic-page .aplayer-info .aplayer-lrc p.aplayer-lrc-current{color:#4ade80!important;text-shadow:0 0 18px rgba(74,222,128,.95),0 0 42px rgba(34,197,94,.65),0 2px 12px rgba(0,0,0,.55)!important}
+
