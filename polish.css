@@ -1,0 +1,27 @@
+/* detail polish: texture only, layout untouched */
+body{background-image:radial-gradient(60% 50% at 18% 8%,rgba(96,165,250,.16),transparent 60%),radial-gradient(55% 45% at 85% 15%,rgba(167,139,250,.14),transparent 60%),radial-gradient(70% 55% at 50% 110%,rgba(251,113,133,.10),transparent 62%)!important}
+.aplayer{border-radius:20px!important;box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28)!important;backdrop-filter:blur(14px) saturate(150%)}
+.aplayer-pic{border-radius:16px!important;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)!important;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.4,.4,1)}
+.aplayer-pic:hover{transform:scale(1.03) rotate(-1deg)}
+.aplayer-button,.aplayer-icon,button{border-radius:999px!important;transition:transform .18s,box-shadow .18s,background .18s!important}
+.aplayer-icon:hover,button:hover{transform:translateY(-1px);filter:drop-shadow(0 6px 14px rgba(125,211,252,.45))}
+.aplayer-icon:active,button:active{animation:jelly .55s cubic-bezier(.34,1.6,.4,1)}
+@keyframes jelly{0%{transform:scale(1,1)}30%{transform:scale(1.18,.82)}55%{transform:scale(.9,1.12)}75%{transform:scale(1.06,.95)}100%{transform:scale(1,1)}}
+.aplayer-play{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 10px 26px rgba(0,0,0,.4)!important;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,.0),0 10px 26px rgba(0,0,0,.4)}50%{box-shadow:0 0 26px 6px rgba(167,139,250,.55),0 10px 26px rgba(0,0,0,.4)}}
+.aplayer-bar{border-radius:99px!important;overflow:visible}
+.aplayer-played{background:linear-gradient(90deg,#38bdf8,#a78bfa,#fb7185,#38bdf8)!important;background-size:200% 100%!important;animation:flow 3.2s linear infinite;border-radius:99px!important;box-shadow:0 0 14px rgba(167,139,250,.75)}
+@keyframes flow{to{background-position:200% 0}}
+.aplayer-thumb{box-shadow:0 0 0 4px rgba(255,255,255,.28),0 4px 14px rgba(0,0,0,.5)!important}
+.aplayer-list li{border-radius:14px!important;margin:3px 8px!important;transition:background .2s,transform .2s,box-shadow .2s!important}
+.aplayer-list li:hover{background:rgba(255,255,255,.12)!important;transform:translateX(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.25)}
+.aplayer-list-light{background:linear-gradient(90deg,rgba(56,189,248,.30),rgba(167,139,250,.28),rgba(251,113,133,.22))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.3)!important}
+.aplayer-list-light .aplayer-list-title:before{content:'♪ ';display:inline-block;color:#7dd3fc;animation:bob .9s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(1px) scale(.95)}to{transform:translateY(-2px) scale(1.12)}}
+.aplayer-lrc-current{color:#fff!important;text-shadow:0 0 18px rgba(167,139,250,.85),0 2px 10px rgba(0,0,0,.6)!important}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(125,211,252,.75),rgba(167,139,250,.75),rgba(251,113,133,.75));border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#7dd3fc,#a78bfa,#fb7185);background-clip:padding-box}
+*{scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.7) transparent}
+@media(prefers-reduced-motion:reduce){.aplayer-play,.aplayer-played,.aplayer-list-light .aplayer-list-title:before{animation:none}}
