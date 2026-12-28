@@ -177,3 +177,6 @@ var cv=q('.fp-spec canvas'),ctx=cv.getContext('2d'),bars=new Array(64).fill(0),t
 function draw(){requestAnimationFrame(draw);if(document.hidden)return;tt+=0.05;ctx.clearRect(0,0,900,112);for(var i=0;i<64;i++){var target=playing?(Math.abs(Math.sin(tt*1.8+i*.5))*.55+Math.abs(Math.sin(tt*3.1+i*1.2))*.3+Math.random()*.18):0.03;bars[i]+=(target-bars[i])*.24;var h=Math.max(4,bars[i]*96),x=16+i*13.6,y=104-h;var g=ctx.createLinearGradient(0,y,0,104);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.55,'rgba(167,139,250,.9)');g.addColorStop(1,'rgba(251,113,133,.9)');ctx.fillStyle=g;ctx.shadowColor='rgba(167,139,250,.8)';ctx.shadowBlur=playing?12:0;ctx.beginPath();if(ctx.roundRect){ctx.roundRect(x,y,7,h,4)}else{ctx.rect(x,y,7,h)}ctx.fill()}}
 requestAnimationFrame(draw);
 })();
+
+/* darken backdrop for readability */
+(function(){var s=document.createElement('style');s.textContent='.fp{background:linear-gradient(180deg,rgba(5,7,13,.42),rgba(5,7,13,.78) 82%),radial-gradient(120% 90% at 50% 0%,var(--c1,#334155),transparent 62%),linear-gradient(180deg,var(--c2,#111827),#05070d 80%)!important}.fp-bg{opacity:.22!important}';document.head.appendChild(s)})();
