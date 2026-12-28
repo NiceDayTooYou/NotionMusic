@@ -47,3 +47,5 @@ html,body{overflow-x:hidden}
 .aplayer-icon:active,button.aplayer-icon:active{animation:squash .6s cubic-bezier(.34,2.2,.4,1)!important}
 @keyframes squash{0%{transform:scale(1,1)}25%{transform:scale(1.22,.74) translateY(3px)}48%{transform:scale(.88,1.16) translateY(-2px)}68%{transform:scale(1.08,.93)}84%{transform:scale(.97,1.04)}100%{transform:scale(1,1)}}
 @media(prefers-reduced-motion:reduce){.aplayer-icon:active{animation:none!important}}
+.aplayer-icon,button.aplayer-icon,.aplayer-button{width:38px!important;height:38px!important;padding:9px!important;margin:0 3px!important}
+
