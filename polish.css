@@ -34,3 +34,9 @@ html,body{overflow-x:hidden}
 .aplayer-bar-wrap{padding-top:12px;padding-bottom:12px;touch-action:none}
 .aplayer-list{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 }
+/* charging green progress */
+.aplayer-played{background:linear-gradient(90deg,#16a34a,#22c55e 35%,#a3e635 50%,#4ade80 65%,#22c55e)!important;background-size:220% 100%!important;animation:chargeflow 1.6s linear infinite,chargeblink 1.8s ease-in-out infinite!important;box-shadow:0 0 16px rgba(74,222,128,.9),0 0 34px rgba(34,197,94,.55)!important}
+@keyframes chargeflow{to{background-position:220% 0}}
+@keyframes chargeblink{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.35)}}
+.aplayer-thumb{background:#4ade80!important;box-shadow:0 0 0 5px rgba(74,222,128,.35),0 0 20px rgba(74,222,128,.95),0 4px 14px rgba(0,0,0,.5)!important;animation:chargeblink 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.aplayer-played,.aplayer-thumb{animation:none!important}}
